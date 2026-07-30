@@ -1,0 +1,38 @@
+{
+  "name": "api-gateway",
+  "version": "1.0.0",
+  "description": "API Gateway para microservicios",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test:unit": "jest --coverage --coverageReporters=lcov --coverageReporters=text --reporters=default --reporters=jest-junit",
+    "test:integration": "jest --testPathPattern=tests/integration --coverage",
+    "lint": "eslint src/ --ext .js",
+    "build": "echo 'No build step required for Node.js'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "http-proxy-middleware": "^2.0.6",
+    "opossum": "^7.1.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.50.0",
+    "nodemon": "^3.0.1"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["lcov", "text", "json-summary"],
+    "reporters": [
+      "default",
+      ["jest-junit", { "outputDirectory": "coverage", "outputName": "junit.xml" }]
+    ]
+  }
+}

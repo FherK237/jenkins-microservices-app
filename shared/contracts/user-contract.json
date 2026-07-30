@@ -1,0 +1,66 @@
+{
+  "name": "user-contract",
+  "version": "1.0.0",
+  "description": "Contrato de la API de usuarios",
+  "endpoints": [
+    {
+      "path": "/users",
+      "method": "POST",
+      "description": "Crear un nuevo usuario",
+      "request": {
+        "body": {
+          "name": "string",
+          "email": "string"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "number",
+          "name": "string",
+          "email": "string",
+          "created_at": "string"
+        }
+      }
+    },
+    {
+      "path": "/users/:id",
+      "method": "GET",
+      "description": "Obtener un usuario por ID",
+      "request": {
+        "params": {
+          "id": "number"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "number",
+          "name": "string",
+          "email": "string",
+          "created_at": "string"
+        }
+      }
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "description": "Health check del servicio",
+      "response": {
+        "status": 200,
+        "body": {
+          "status": "string",
+          "timestamp": "string"
+        }
+      }
+    }
+  ],
+  "models": {
+    "User": {
+      "id": "number (auto-generated)",
+      "name": "string (required)",
+      "email": "string (required, unique)",
+      "created_at": "timestamp"
+    }
+  }
+}

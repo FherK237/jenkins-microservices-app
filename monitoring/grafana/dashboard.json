@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "title": "Microservices Dashboard",
+    "panels": [
+      {
+        "title": "API Gateway - Uptime",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "up{job='api-gateway'}"
+          }
+        ]
+      },
+      {
+        "title": "User Service - Uptime",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "up{job='user-service'}"
+          }
+        ]
+      },
+      {
+        "title": "Product Service - Uptime",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "up{job='product-service'}"
+          }
+        ]
+      },
+      {
+        "title": "Memory Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "process_resident_memory_bytes"
+          }
+        ]
+      }
+    ]
+  }
+}
